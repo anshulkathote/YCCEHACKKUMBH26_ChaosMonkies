@@ -1,7 +1,7 @@
-# JalNetra 2.0 — AI-Powered Water Intelligence Platform
-### जलनेत्र · Intelligent Satellite, Weather & IoT Water-Body Monitoring
+# NeerRakshak — AI-Powered Water Intelligence Platform
+### नीररक्षक · Intelligent Satellite, Weather & IoT Water-Body Monitoring
 
-JalNetra 2.0 is an open-source environmental intelligence platform that unifies Sentinel-2 satellite remote sensing, real-time Open-Meteo weather intelligence, automated spectral proxy analysis, and an upcoming IoT physical sensing prototype to monitor lake and reservoir health, surface water extent, and environmental anomalies.
+NeerRakshak is an open-source environmental intelligence platform that unifies Sentinel-2 satellite remote sensing, real-time Open-Meteo weather intelligence, automated spectral proxy analysis, and an upcoming IoT physical sensing prototype to monitor lake and reservoir health, surface water extent, and environmental anomalies.
 
 [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
@@ -26,7 +26,6 @@ JalNetra 2.0 is an open-source environmental intelligence platform that unifies 
 - [Satellite Remote-Sensing Intelligence](#satellite-remote-sensing-intelligence)
 - [Weather Intelligence & Rainfall Trend](#weather-intelligence--rainfall-trend)
 - [Interactive Web Dashboard](#interactive-web-dashboard)
-- [NeerRakshak — DWLR Groundwater Anomaly Detection](#neerrakshak--dwlr-groundwater-anomaly-detection)
 - [Telegram Smart Assistant](#telegram-smart-assistant)
 - [Telegram Setup & Configuration](#telegram-setup--configuration)
 - [Data Flow](#data-flow)
@@ -51,7 +50,7 @@ JalNetra 2.0 is an open-source environmental intelligence platform that unifies 
 
 ## Overview
 
-Water security and freshwater ecosystems are increasingly threatened by climate variability, industrial discharge, agricultural runoff, and unregulated surface water extraction. **JalNetra 2.0 (जलनेत्र)** bridges macroscopic satellite observations and localized physical telemetry into an integrated, scientifically cautious early-warning platform:
+Water security and freshwater ecosystems are increasingly threatened by climate variability, industrial discharge, agricultural runoff, and unregulated surface water extraction. **NeerRakshak (नीररक्षक)** bridges macroscopic satellite observations and localized physical telemetry into an integrated, scientifically cautious early-warning platform:
 
 1. **Satellite Intelligence**: Ingests Sentinel-2 multispectral imagery (AWS Earth Search STAC) directly over registered water-body Areas of Interest (AOI). Computes surface water extent, SCL-based cloud masks, and on-demand spectral proxies (NDTI, NDCI, FAI, and spectral anomalies).
 2. **Weather Intelligence**: Queries the public Open-Meteo forecast API for centroid coordinates to evaluate current conditions, 7-day precipitation projections, and an inferred **Rainfall-Driven Water-Level Trend**.
@@ -75,7 +74,7 @@ Traditional freshwater monitoring faces systemic operational hurdles:
 
 ## Solution
 
-JalNetra 2.0 addresses these challenges through a unified, water-body-centric platform:
+NeerRakshak addresses these challenges through a unified, water-body-centric platform:
 
 - **Water-Body-Centric Acquisition**: Clips Sentinel-2 observations strictly to the bounding box/polygon of the target water body, eliminating gigabytes of unneeded imagery.
 - **Continuous Meteorological Forecasting**: Automatically pairs water bodies with Open-Meteo weather forecasts to project qualitative water-level tendencies.
@@ -102,7 +101,6 @@ JalNetra 2.0 addresses these challenges through a unified, water-body-centric pl
 | **AI Environmental Assistant** | Structured contextual interpretation of satellite, spectral, and weather data via OpenAI with read-only guardrails | ✅ Implemented |
 | **Telegram Smart Assistant** | Natural-language query parsing, session memory, inline buttons, Google Maps links, and latest image delivery | ✅ Implemented |
 | **Interactive Leaflet Map** | Vector boundary visualization, base map toggle, raster overlays, and compact weather badges | ✅ Implemented |
-| **NeerRakshak DWLR Anomaly Engine** | XGBoost + Isolation Forest temporal decision engine for Nagpur DWLR groundwater monitoring & Streamlit control room (`neer_rakshak/`) | ✅ Implemented |
 | **ESP32 Sensor Prototype** | Bench-tested breadboard prototype for temperature, TDS, turbidity, and relative water-level sensing | 🔵 Prototype (Hardware) |
 | **IoT Cloud Telemetry Ingestion** | Ingestion endpoints, device authentication, and database persistence for live ESP32 sensor streams | 🚧 Planned (Pending) |
 | **Live IoT Dashboard Cards** | Real-time sensor gauge widgets, live time-series charts, and threshold alerts on the web dashboard | 🚧 Planned (Pending) |
@@ -121,7 +119,7 @@ flowchart TD
         ESP["ESP32 IoT Prototype<br/>(Turbidity, TDS, Temp, Level)<br/>[Bench Prototype]"]
     end
 
-    subgraph BackendCore["JalNetra FastAPI Backend Engine"]
+    subgraph BackendCore["NeerRakshak FastAPI Backend Engine"]
         API["REST API Router (/api/v1)"]
         DISC["Discovery Service"]
         SAT["Satellite & Observation Service"]
@@ -219,7 +217,7 @@ flowchart TD
 
 ## Open-Source & Open-Weight AI Models
 
-JalNetra 2.0 is built to leverage open-weight Earth observation models and open-source machine learning:
+NeerRakshak is built to leverage open-weight Earth observation models and open-source machine learning:
 
 | Model / Framework | Purpose | Parameter Count / Spec | License | Implementation Status |
 |---|---|:---:|:---:|:---:|
@@ -232,10 +230,10 @@ JalNetra 2.0 is built to leverage open-weight Earth observation models and open-
 
 ## Satellite Remote-Sensing Intelligence
 
-JalNetra retrieves Sentinel-2 L2A bottom-of-atmosphere reflectance imagery via the public **Element84 AWS Earth Search STAC catalog** without requiring paid AWS credentials.
+NeerRakshak retrieves Sentinel-2 L2A bottom-of-atmosphere reflectance imagery via the public **Element84 AWS Earth Search STAC catalog** without requiring paid AWS credentials.
 
 ### Water-Body-Centric Focused Processing
-Unlike legacy tools that process entire 100×100 km Sentinel-2 tiles, JalNetra clips imagery strictly to the registered water body's bounding box and vector polygon. This reduces bandwidth and local disk consumption by over 95%.
+Unlike legacy tools that process entire 100×100 km Sentinel-2 tiles, NeerRakshak clips imagery strictly to the registered water body's bounding box and vector polygon. This reduces bandwidth and local disk consumption by over 95%.
 
 ### Spectral Water Quality Proxies
 All spectral indices are calculated lazily on-demand strictly within valid clear-sky water pixels:
@@ -258,7 +256,7 @@ All spectral indices are calculated lazily on-demand strictly within valid clear
 
 ## Weather Intelligence & Rainfall Trend
 
-JalNetra integrates real-time meteorological conditions and multi-day forecasts via the public **Open-Meteo Weather Forecast API** (`https://api.open-meteo.com/v1/forecast`), requiring no API keys.
+NeerRakshak integrates real-time meteorological conditions and multi-day forecasts via the public **Open-Meteo Weather Forecast API** (`https://api.open-meteo.com/v1/forecast`), requiring no API keys.
 
 ```text
 Centroid Coordinates (lat, lon)
@@ -288,7 +286,7 @@ Qualitative Trend (Score: -100 to +100)
 
 ### Scientific Guardrails
 - **Qualitative Only**: The system explicitly outputs qualitative directions (`Likely Rising`, `Stable`, `Likely Falling`) and environmental reasoning narratives.
-- **Zero Hallucination**: JalNetra **never** fabricates numerical water depths (e.g., *"water level will increase by 42 cm"*) from weather forecasts.
+- **Zero Hallucination**: NeerRakshak **never** fabricates numerical water depths (e.g., *"water level will increase by 42 cm"*) from weather forecasts.
 
 ---
 
@@ -309,28 +307,9 @@ The web dashboard is organized into specialized environmental monitoring worksta
 
 ---
 
-## NeerRakshak — DWLR Groundwater Anomaly Detection
-
-The [`neer_rakshak/`](neer_rakshak/README.md) module extends JalNetra 2.0 with **DWLR groundwater level monitoring, anomaly classification, and real-time alert simulation** (CGWB/India-WRIS Nagpur dataset).
-
-- **Dual-Model Detection**: Combines a one-step **XGBoost** expected-reading regressor with an unsupervised **Isolation Forest** over causal lag, rolling, trend, and time features.
-- **Temporal Decision Engine**: Separates **sensor faults** (spikes, drops, bursts, drift, flatlines) from **genuine groundwater change** (depletion / high water), evaluating crisis alerts only on trusted readings.
-- **Streamlit Control Room**: Interactive dashboard (`neer_rakshak/app.py`) with live stream replay, fault-injection scenarios, model performance charts, and alert history export.
-
-### Quick Start (`neer_rakshak/`)
-
-```bash
-cd neer_rakshak
-pip install -r requirements.txt
-python -m pytest -q tests
-streamlit run app.py
-```
-
----
-
 ## Telegram Smart Assistant
 
-JalNetra features an integrated Telegram bot capable of natural-language conversation and backwards-compatible slash commands:
+NeerRakshak features an integrated Telegram bot capable of natural-language conversation and backwards-compatible slash commands:
 
 ### Natural Language Interactions
 Users do not need to memorize commands. The bot deterministically parses plain English:
@@ -351,7 +330,7 @@ Users do not need to memorize commands. The bot deterministically parses plain E
 | `/status` | Platform health diagnostics | `/status` | Backend status (ONLINE), AI status (CONFIGURED), Database (ONLINE), and Telegram connection. |
 | `/list` | List registered water bodies | `/list` | Numbered list of all active water bodies monitored by the platform. |
 | `/waterbody <name>` | Comprehensive lake summary card | `/waterbody Salim Ali Lake` | Structured card with area, location, latest observation, inline buttons, and photo upload. |
-| `/ai <question>` | Ask JalNetra AI assistant | `/ai What is NDTI?` | Scientifically cautious response explaining remote-sensing proxies or water-body conditions. |
+| `/ai <question>` | Ask NeerRakshak AI assistant | `/ai What is NDTI?` | Scientifically cautious response explaining remote-sensing proxies or water-body conditions. |
 
 ### Interactive Inline Buttons
 Every lake card includes dynamic inline action buttons:
@@ -424,7 +403,7 @@ The IoT physical monitoring subsystem is designed as an in-situ sensing node to 
 
 ```text
                +-------------------------------------------+
-               |        JalNetra In-Situ IoT Node          |
+               |        NeerRakshak In-Situ IoT Node          |
                |                                           |
                |   [Turbidity Sensor] (Turbidity Proxy)    |
                |   [TDS Sensor]       (Dissolved Solids)   |
@@ -446,7 +425,7 @@ The IoT physical monitoring subsystem is designed as an in-situ sensing node to 
                                      |
                                      ▼
                +-------------------------------------------+
-               |        JalNetra Backend Ingestion         |
+               |        NeerRakshak Backend Ingestion         |
                |   - Telemetry Validation & Auth           |
                |   - SQLite / PostgreSQL Time-Series Store |
                |   - Isolation Forest Anomaly Detection    |
@@ -651,14 +630,6 @@ JalNetra2.0/
 │   ├── package.json                     # Frontend dependencies & scripts
 │   ├── tsconfig.json                    # TypeScript compiler configuration
 │   └── vite.config.ts                   # Vite bundler configuration
-├── neer_rakshak/                        # DWLR Groundwater Anomaly Detection & Alert Simulation
-│   ├── jalnetra/                        # Core ML pipeline (XGBoost, Isolation Forest, classifier, simulator)
-│   ├── artifacts/                       # Pre-trained models, metrics, and evaluation charts
-│   ├── data/                            # CGWB/India-WRIS Nagpur DWLR telemetry dataset
-│   ├── scripts/                         # Training and evaluation runner scripts
-│   ├── tests/                           # Scenario & feature-parity tests
-│   ├── app.py                           # Streamlit real-time monitoring control room
-│   └── README.md                        # Module-specific documentation & methodology
 ├── data/                                # Local storage for database, cache, imagery
 ├── docs/                                # Technical phase specifications & audits
 ├── scripts/                             # Maintenance scripts (audit, reset)
@@ -679,7 +650,7 @@ JalNetra2.0/
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/adish/JalNetra2.O.git
+git clone https://github.com/AADi2oo6/JalNetra2.O.git
 cd JalNetra2.O
 ```
 
@@ -722,7 +693,7 @@ Configure variables in `backend/.env`:
 
 | Variable | Description | Default / Example | Required |
 |---|---|---|:---:|
-| `APP_NAME` | Name of the backend application | `JalNetra API` | No |
+| `APP_NAME` | Name of the backend application | `NeerRakshak API` | No |
 | `APP_VERSION` | Current application version | `2.0.0` | No |
 | `ENVIRONMENT` | Runtime environment mode | `development` | No |
 | `DEBUG` | Enable debug logging and stack traces | `true` | No |
@@ -753,6 +724,8 @@ uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000 --reload
 - Alternative ReDoc: [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
 - Health Check: [http://127.0.0.1:8000/api/v1/health](http://127.0.0.1:8000/api/v1/health)
 
+If Windows reports `WinError 10048` with port 8000, another process already owns that port. Check the health URL before launching a second backend. If it returns NeerRakshak, use the existing server. To restart it, stop it with **Ctrl+C** in its original terminal and then run the startup command once.
+
 ### 2. Start the Frontend Development Server
 From `frontend/`:
 ```bash
@@ -776,7 +749,7 @@ npm run dev
 
 ## Automated Testing & Verification
 
-JalNetra 2.0 maintains a comprehensive automated test suite verifying storage integrity, satellite acquisitions, spectral computations, weather modeling, Telegram intents, and AI services.
+NeerRakshak maintains a comprehensive automated test suite verifying storage integrity, satellite acquisitions, spectral computations, weather modeling, Telegram intents, and AI services.
 
 ### Running Backend Tests
 From `backend/` with the virtual environment activated:
@@ -875,12 +848,7 @@ dist/assets/index-CXcfDeJQ.js   536.17 kB │ gzip: 147.73 kB
 
 ## Hackathon Relevance
 
-JalNetra 2.0 is tailored for the **Open-Weight / Open-Source AI Track**:
-
-- **Foundational Environmental Intelligence**: AI is not implemented as a superficial chat wrapper. It synthesizes multispectral satellite imagery, spectral proxies, and meteorological factors to extract environmental signals.
-- **Architected for Open-Weight Foundation Models**: The processing pipeline is structured to ingest open-weight foundation models like IBM/NASA's **Prithvi-EO-2.0-600M** for temporal change detection and scikit-learn's **Isolation Forest** for multivariate sensor anomaly detection.
-- **100% Free & Open-Source Stack**: Operates on open public infrastructure (Element84 AWS Earth Search STAC catalog, Open-Meteo, OpenStreetMap Overpass, FastAPI, React, and Leaflet).
-- **High Societal & Ecological Impact**: Directly addresses UN Sustainable Development Goal 6 (Clean Water and Sanitation) by making lake and reservoir monitoring accessible to communities and conservationists.
+**HackKumbh 2026 SDG-04** is the groundwater monitoring and crisis response track for Nagpur and Vidarbha. The Groundwater workspace maps DWLR wells and charts their six-hour depth history. See the [monitoring plan and feed setup](docs/groundwater-monitoring.md) and the [full SDG-04 implementation plan](docs/sdg-04-implementation-plan.md).
 
 ---
 
