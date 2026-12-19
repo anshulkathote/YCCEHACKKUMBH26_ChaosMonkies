@@ -1,0 +1,70 @@
+NeerRakshak Model Performance & Evaluation Report
+Generated: 2026-12-18 19:36:13
+Test period: >= 2025-01-01 | Seed: 42
+
+
+--- Model 1: XGBoost Expected-Reading Regressor ---
+split      n  MAE (m)  RMSE (m)  R2 (level)  R2 (1-step change)  Persistence MAE (m)  Median |err| (m)
+train 151356   0.1039    0.7015      0.9965              0.4176               0.1672            0.0139
+  val  63726   0.1027    0.9278      0.9936              0.1764               0.1546            0.0164
+ test  75592   0.1499    0.9133      0.9952              0.2919               0.1875            0.0226
+
+--- Point-Level False-Positive Rate (Clean Test Points) ---
+                           method false_positive_rate
+XGBoost residual rule (|z|>=z_hi)               3.86%
+            Isolation Forest flag               2.13%
+ Combined candidate rule (engine)               4.18%
+
+--- Runtime Latency ---
+                                     metric   value
+                   XGBoost - batch (us/row)     4.2
+          Isolation Forest - batch (us/row)    67.7
+         XGBoost - single live reading (us)  1544.4
+Isolation Forest - single live reading (us) 50131.3
+
+--- Recall by Injected Magnitude (m) ---
+             kind                            method magnitude_m   recall     n
+ spike (depth up) XGBoost residual rule (|z|>=z_hi)         1-3 0.963784 10741
+ spike (depth up) XGBoost residual rule (|z|>=z_hi)         3-6 0.995887 16290
+ spike (depth up) XGBoost residual rule (|z|>=z_hi)        6-10 0.999397 21568
+ spike (depth up) XGBoost residual rule (|z|>=z_hi)       10-15 0.999889 26979
+ spike (depth up)             Isolation Forest flag         1-3 0.576669 10741
+ spike (depth up)             Isolation Forest flag         3-6 0.789380 16290
+ spike (depth up)             Isolation Forest flag        6-10 0.848804 21568
+ spike (depth up)             Isolation Forest flag       10-15 0.923422 26979
+ spike (depth up)  Combined candidate rule (engine)         1-3 0.964342 10741
+ spike (depth up)  Combined candidate rule (engine)         3-6 0.996010 16290
+ spike (depth up)  Combined candidate rule (engine)        6-10 0.999397 21568
+ spike (depth up)  Combined candidate rule (engine)       10-15 0.999889 26979
+drop (depth down) XGBoost residual rule (|z|>=z_hi)         1-3 0.964235  9171
+drop (depth down) XGBoost residual rule (|z|>=z_hi)         3-6 0.994327 11106
+drop (depth down) XGBoost residual rule (|z|>=z_hi)        6-10 0.998748 10383
+drop (depth down) XGBoost residual rule (|z|>=z_hi)       10-15 0.999872  7839
+drop (depth down)             Isolation Forest flag         1-3 0.650965  9171
+drop (depth down)             Isolation Forest flag         3-6 0.822708 11106
+drop (depth down)             Isolation Forest flag        6-10 0.882885 10383
+drop (depth down)             Isolation Forest flag       10-15 0.908152  7839
+drop (depth down)  Combined candidate rule (engine)         1-3 0.964562  9171
+drop (depth down)  Combined candidate rule (engine)         3-6 0.994507 11106
+drop (depth down)  Combined candidate rule (engine)        6-10 0.998748 10383
+drop (depth down)  Combined candidate rule (engine)       10-15 0.999872  7839
+
+--- Fault vs Real-Event Discrimination Suite ---
+ scenario  trials  correctly_classified  false_crisis_this_system  false_crisis_naive_no_qc
+depletion    15.0              0.933333                  0.000000                       0.0
+    drift    15.0              0.666667                  0.400000                       0.0
+     drop    15.0              0.933333                  0.000000                       1.0
+ flatline    15.0              1.000000                  0.066667                       0.0
+     high    15.0              0.933333                  0.000000                       0.0
+  missing    15.0              1.000000                  0.000000                       0.0
+    spike    15.0              0.933333                  0.000000                       1.0
+
+--- Untouched Real Test Data (16 stations, 14,033 readings) ---
+Alerts per 1,000 readings: data_gap: 38.91, rapid_change: 9.83, depletion_warning: 2.42, critical_low: 0.78, high_groundwater: 1.78, sensor_drift: 0.64, sensor_range: 2.49, sensor_erratic: 0.71, sensor_spike: 3.06, sensor_drop: 2.14
+
+--- Canonical Scenarios ---
+                   Scenario                                             Sequence                          Expected                   System_output
+          1. Isolated spike       12.0, 12.2, 12.1, 12.3, 25.0, 12.2, 12.1, 12.3                Sensor spike fault                    sensor_spike
+       2. Genuine depletion 12.0, 12.4, 12.8, 13.5, 14.2, 15.0, 16.0, 16.2, 16.3 Depletion warning -> Critical low depletion_warning, critical_low
+           3. Isolated drop                    12.0, 12.1, 12.2, 4.0, 12.2, 12.1                 Sensor drop fault                     sensor_drop
+4. Genuine high groundwater                 12.0, 11.5, 10.8, 9.5, 8.0, 7.9, 7.8            High-groundwater alert  rapid_change, high_groundwater

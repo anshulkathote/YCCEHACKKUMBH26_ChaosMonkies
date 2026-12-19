@@ -1,0 +1,106 @@
+trial,station,scenario,detected_correctly,false_crisis,alerts,naive_false_crisis
+0,Waghoda,spike,True,False,['sensor_spike'],True
+0,Waghoda,drop,True,False,['sensor_drop'],True
+0,Waghoda,drift,True,True,"['critical_low', 'sensor_drift']",False
+0,Waghoda,flatline,True,False,['sensor_flatline'],False
+0,Waghoda,missing,True,False,['data_gap'],False
+0,Waghoda,depletion,True,False,"['critical_low', 'depletion_warning']",False
+0,Waghoda,high,True,False,['high_groundwater'],False
+1,Bhanegaon_1,spike,True,False,['sensor_spike'],True
+1,Bhanegaon_1,drop,True,False,['sensor_drop'],True
+1,Bhanegaon_1,drift,True,False,"['critical_low', 'sensor_drift']",False
+1,Bhanegaon_1,flatline,True,False,['sensor_flatline'],False
+1,Bhanegaon_1,missing,True,False,['data_gap'],False
+1,Bhanegaon_1,depletion,True,False,"['critical_low', 'depletion_warning']",False
+1,Bhanegaon_1,high,True,False,['high_groundwater'],False
+2,Bina_1,spike,True,False,['sensor_spike'],True
+2,Bina_1,drop,True,False,['sensor_drop'],True
+2,Bina_1,drift,False,False,[],False
+2,Bina_1,flatline,True,False,['sensor_flatline'],False
+2,Bina_1,missing,True,False,['data_gap'],False
+2,Bina_1,depletion,True,False,"['critical_low', 'depletion_warning', 'rapid_change']",False
+2,Bina_1,high,True,False,['high_groundwater'],False
+3,Pota_2,spike,False,False,[],True
+3,Pota_2,drop,False,False,[],True
+3,Pota_2,drift,True,False,['sensor_drift'],False
+3,Pota_2,flatline,True,True,"['high_groundwater', 'rapid_change', 'sensor_flatline']",False
+3,Pota_2,missing,True,False,['data_gap'],False
+3,Pota_2,depletion,False,False,"['rapid_change', 'sensor_erratic']",False
+3,Pota_2,high,False,False,['rapid_change'],False
+4,Bhanegaon_1,spike,True,False,['sensor_spike'],True
+4,Bhanegaon_1,drop,True,False,['sensor_drop'],True
+4,Bhanegaon_1,drift,True,False,"['critical_low', 'sensor_drift']",False
+4,Bhanegaon_1,flatline,True,False,['sensor_flatline'],False
+4,Bhanegaon_1,missing,True,False,['data_gap'],False
+4,Bhanegaon_1,depletion,True,False,"['critical_low', 'depletion_warning']",False
+4,Bhanegaon_1,high,True,False,['high_groundwater'],False
+5,Waghoda,spike,True,False,['sensor_spike'],True
+5,Waghoda,drop,True,False,['sensor_drop'],True
+5,Waghoda,drift,True,True,"['critical_low', 'sensor_drift']",False
+5,Waghoda,flatline,True,False,['sensor_flatline'],False
+5,Waghoda,missing,True,False,['data_gap'],False
+5,Waghoda,depletion,True,False,"['critical_low', 'depletion_warning']",False
+5,Waghoda,high,True,False,"['high_groundwater', 'rapid_change']",False
+6,Waghoda,spike,True,False,['sensor_spike'],True
+6,Waghoda,drop,True,False,['sensor_drop'],True
+6,Waghoda,drift,True,True,"['critical_low', 'sensor_drift']",False
+6,Waghoda,flatline,True,False,['sensor_flatline'],False
+6,Waghoda,missing,True,False,['data_gap'],False
+6,Waghoda,depletion,True,False,"['critical_low', 'depletion_warning']",False
+6,Waghoda,high,True,False,['high_groundwater'],False
+7,Waghoda,spike,True,False,['sensor_spike'],True
+7,Waghoda,drop,True,False,['sensor_drop'],True
+7,Waghoda,drift,True,True,"['critical_low', 'depletion_warning', 'sensor_drift']",False
+7,Waghoda,flatline,True,False,['sensor_flatline'],False
+7,Waghoda,missing,True,False,['data_gap'],False
+7,Waghoda,depletion,True,False,"['critical_low', 'depletion_warning']",False
+7,Waghoda,high,True,False,['high_groundwater'],False
+8,Bhanegaon_1,spike,True,False,['sensor_spike'],True
+8,Bhanegaon_1,drop,True,False,['sensor_drop'],True
+8,Bhanegaon_1,drift,False,True,['critical_low'],False
+8,Bhanegaon_1,flatline,True,False,['sensor_flatline'],False
+8,Bhanegaon_1,missing,True,False,['data_gap'],False
+8,Bhanegaon_1,depletion,True,False,"['critical_low', 'depletion_warning', 'rapid_change']",False
+8,Bhanegaon_1,high,True,False,"['high_groundwater', 'rapid_change']",False
+9,Bina_1,spike,True,False,['sensor_spike'],True
+9,Bina_1,drop,True,False,['sensor_drop'],True
+9,Bina_1,drift,False,False,[],False
+9,Bina_1,flatline,True,False,['sensor_flatline'],False
+9,Bina_1,missing,True,False,['data_gap'],False
+9,Bina_1,depletion,True,False,"['critical_low', 'depletion_warning', 'rapid_change']",False
+9,Bina_1,high,True,False,['high_groundwater'],False
+10,Saholi,spike,True,False,['sensor_spike'],True
+10,Saholi,drop,True,False,['sensor_drop'],True
+10,Saholi,drift,True,False,"['critical_low', 'sensor_drift']",False
+10,Saholi,flatline,True,False,['sensor_flatline'],False
+10,Saholi,missing,True,False,['data_gap'],False
+10,Saholi,depletion,True,False,"['critical_low', 'depletion_warning']",False
+10,Saholi,high,True,False,['high_groundwater'],False
+11,Chandkapur,spike,True,False,['sensor_spike'],True
+11,Chandkapur,drop,True,False,['sensor_drop'],True
+11,Chandkapur,drift,True,False,"['depletion_warning', 'sensor_drift']",False
+11,Chandkapur,flatline,True,False,['sensor_flatline'],False
+11,Chandkapur,missing,True,False,['data_gap'],False
+11,Chandkapur,depletion,True,False,"['critical_low', 'depletion_warning', 'rapid_change']",False
+11,Chandkapur,high,True,False,"['high_groundwater', 'rapid_change']",False
+12,Waghoda,spike,True,False,['sensor_spike'],True
+12,Waghoda,drop,True,False,['sensor_drop'],True
+12,Waghoda,drift,True,True,"['critical_low', 'depletion_warning', 'sensor_drift']",False
+12,Waghoda,flatline,True,False,['sensor_flatline'],False
+12,Waghoda,missing,True,False,['data_gap'],False
+12,Waghoda,depletion,True,False,"['critical_low', 'depletion_warning', 'rapid_change']",False
+12,Waghoda,high,True,False,['high_groundwater'],False
+13,Bina_1,spike,True,False,['sensor_spike'],True
+13,Bina_1,drop,True,False,['sensor_drop'],True
+13,Bina_1,drift,False,False,[],False
+13,Bina_1,flatline,True,False,['sensor_flatline'],False
+13,Bina_1,missing,True,False,['data_gap'],False
+13,Bina_1,depletion,True,False,"['critical_low', 'depletion_warning', 'rapid_change']",False
+13,Bina_1,high,True,False,"['high_groundwater', 'rapid_change']",False
+14,Bina_1,spike,True,False,['sensor_spike'],True
+14,Bina_1,drop,True,False,['sensor_drop'],True
+14,Bina_1,drift,False,False,[],False
+14,Bina_1,flatline,True,False,['sensor_flatline'],False
+14,Bina_1,missing,True,False,['data_gap'],False
+14,Bina_1,depletion,True,False,"['critical_low', 'depletion_warning', 'rapid_change']",False
+14,Bina_1,high,True,False,"['high_groundwater', 'rapid_change']",False

@@ -1,0 +1,261 @@
+{
+ "seed": 42,
+ "test_period": ">= 2025-01-01",
+ "note": "Synthetic results demonstrate behaviour under controlled injections, not real-world accuracy.",
+ "point_level": {
+  "false_positive_rate_clean_test_points": {
+   "XGBoost residual rule (|z|>=z_hi)": 0.03862842628849614,
+   "Isolation Forest flag": 0.02131177902423537,
+   "Combined candidate rule (engine)": 0.04179013652238332
+  },
+  "n_clean_points": 75592,
+  "runtime_us_per_row_batch": {
+   "xgboost": 4.162965657611819,
+   "isolation_forest": 67.70104376140425
+  },
+  "recall_by_magnitude": [
+   {
+    "kind": "spike (depth up)",
+    "method": "XGBoost residual rule (|z|>=z_hi)",
+    "magnitude_m": "1-3",
+    "recall": 0.9637836328088633,
+    "n": 10741
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "XGBoost residual rule (|z|>=z_hi)",
+    "magnitude_m": "3-6",
+    "recall": 0.9958870472682627,
+    "n": 16290
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "XGBoost residual rule (|z|>=z_hi)",
+    "magnitude_m": "6-10",
+    "recall": 0.9993972551928784,
+    "n": 21568
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "XGBoost residual rule (|z|>=z_hi)",
+    "magnitude_m": "10-15",
+    "recall": 0.9998888024018682,
+    "n": 26979
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "Isolation Forest flag",
+    "magnitude_m": "1-3",
+    "recall": 0.5766688390280235,
+    "n": 10741
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "Isolation Forest flag",
+    "magnitude_m": "3-6",
+    "recall": 0.7893799877225292,
+    "n": 16290
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "Isolation Forest flag",
+    "magnitude_m": "6-10",
+    "recall": 0.8488037833827893,
+    "n": 21568
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "Isolation Forest flag",
+    "magnitude_m": "10-15",
+    "recall": 0.9234219207531784,
+    "n": 26979
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "Combined candidate rule (engine)",
+    "magnitude_m": "1-3",
+    "recall": 0.9643422400148962,
+    "n": 10741
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "Combined candidate rule (engine)",
+    "magnitude_m": "3-6",
+    "recall": 0.9960098219766728,
+    "n": 16290
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "Combined candidate rule (engine)",
+    "magnitude_m": "6-10",
+    "recall": 0.9993972551928784,
+    "n": 21568
+   },
+   {
+    "kind": "spike (depth up)",
+    "method": "Combined candidate rule (engine)",
+    "magnitude_m": "10-15",
+    "recall": 0.9998888024018682,
+    "n": 26979
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "XGBoost residual rule (|z|>=z_hi)",
+    "magnitude_m": "1-3",
+    "recall": 0.964235088867081,
+    "n": 9171
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "XGBoost residual rule (|z|>=z_hi)",
+    "magnitude_m": "3-6",
+    "recall": 0.9943273905996759,
+    "n": 11106
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "XGBoost residual rule (|z|>=z_hi)",
+    "magnitude_m": "6-10",
+    "recall": 0.9987479533853414,
+    "n": 10383
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "XGBoost residual rule (|z|>=z_hi)",
+    "magnitude_m": "10-15",
+    "recall": 0.9998724327082537,
+    "n": 7839
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "Isolation Forest flag",
+    "magnitude_m": "1-3",
+    "recall": 0.6509649983644096,
+    "n": 9171
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "Isolation Forest flag",
+    "magnitude_m": "3-6",
+    "recall": 0.8227084458851072,
+    "n": 11106
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "Isolation Forest flag",
+    "magnitude_m": "6-10",
+    "recall": 0.8828854858903977,
+    "n": 10383
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "Isolation Forest flag",
+    "magnitude_m": "10-15",
+    "recall": 0.9081515499425947,
+    "n": 7839
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "Combined candidate rule (engine)",
+    "magnitude_m": "1-3",
+    "recall": 0.9645622069567114,
+    "n": 9171
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "Combined candidate rule (engine)",
+    "magnitude_m": "3-6",
+    "recall": 0.9945074734377813,
+    "n": 11106
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "Combined candidate rule (engine)",
+    "magnitude_m": "6-10",
+    "recall": 0.9987479533853414,
+    "n": 10383
+   },
+   {
+    "kind": "drop (depth down)",
+    "method": "Combined candidate rule (engine)",
+    "magnitude_m": "10-15",
+    "recall": 0.9998724327082537,
+    "n": 7839
+   }
+  ],
+  "runtime_us_per_row_single_xgb": 1544.438499986427,
+  "runtime_us_per_row_single_if": 50131.33200001903
+ },
+ "event_suite": {
+  "depletion": {
+   "trials": 15,
+   "correct": 0.9333333333333333,
+   "false_crisis": 0.0,
+   "naive_false_crisis": 0.0
+  },
+  "drift": {
+   "trials": 15,
+   "correct": 0.6666666666666666,
+   "false_crisis": 0.4,
+   "naive_false_crisis": 0.0
+  },
+  "drop": {
+   "trials": 15,
+   "correct": 0.9333333333333333,
+   "false_crisis": 0.0,
+   "naive_false_crisis": 1.0
+  },
+  "flatline": {
+   "trials": 15,
+   "correct": 1.0,
+   "false_crisis": 0.06666666666666667,
+   "naive_false_crisis": 0.0
+  },
+  "high": {
+   "trials": 15,
+   "correct": 0.9333333333333333,
+   "false_crisis": 0.0,
+   "naive_false_crisis": 0.0
+  },
+  "missing": {
+   "trials": 15,
+   "correct": 1.0,
+   "false_crisis": 0.0,
+   "naive_false_crisis": 0.0
+  },
+  "spike": {
+   "trials": 15,
+   "correct": 0.9333333333333333,
+   "false_crisis": 0.0,
+   "naive_false_crisis": 1.0
+  }
+ },
+ "clean_real_test_run": {
+  "stations": 16,
+  "readings": 14033,
+  "alerts_by_kind": {
+   "data_gap": 546,
+   "rapid_change": 138,
+   "depletion_warning": 34,
+   "critical_low": 11,
+   "high_groundwater": 25,
+   "sensor_drift": 9,
+   "sensor_range": 35,
+   "sensor_erratic": 10,
+   "sensor_spike": 43,
+   "sensor_drop": 30
+  },
+  "per_1000_readings": {
+   "data_gap": 38.91,
+   "rapid_change": 9.83,
+   "depletion_warning": 2.42,
+   "critical_low": 0.78,
+   "high_groundwater": 1.78,
+   "sensor_drift": 0.64,
+   "sensor_range": 2.49,
+   "sensor_erratic": 0.71,
+   "sensor_spike": 3.06,
+   "sensor_drop": 2.14
+  }
+ }
+}
