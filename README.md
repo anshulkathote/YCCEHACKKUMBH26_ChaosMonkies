@@ -26,6 +26,7 @@ JalNetra 2.0 is an open-source environmental intelligence platform that unifies 
 - [Satellite Remote-Sensing Intelligence](#satellite-remote-sensing-intelligence)
 - [Weather Intelligence & Rainfall Trend](#weather-intelligence--rainfall-trend)
 - [Interactive Web Dashboard](#interactive-web-dashboard)
+- [NeerRakshak — DWLR Groundwater Anomaly Detection](#neerrakshak--dwlr-groundwater-anomaly-detection)
 - [Telegram Smart Assistant](#telegram-smart-assistant)
 - [Telegram Setup & Configuration](#telegram-setup--configuration)
 - [Data Flow](#data-flow)
@@ -101,6 +102,7 @@ JalNetra 2.0 addresses these challenges through a unified, water-body-centric pl
 | **AI Environmental Assistant** | Structured contextual interpretation of satellite, spectral, and weather data via OpenAI with read-only guardrails | ✅ Implemented |
 | **Telegram Smart Assistant** | Natural-language query parsing, session memory, inline buttons, Google Maps links, and latest image delivery | ✅ Implemented |
 | **Interactive Leaflet Map** | Vector boundary visualization, base map toggle, raster overlays, and compact weather badges | ✅ Implemented |
+| **NeerRakshak DWLR Anomaly Engine** | XGBoost + Isolation Forest temporal decision engine for Nagpur DWLR groundwater monitoring & Streamlit control room (`neer_rakshak/`) | ✅ Implemented |
 | **ESP32 Sensor Prototype** | Bench-tested breadboard prototype for temperature, TDS, turbidity, and relative water-level sensing | 🔵 Prototype (Hardware) |
 | **IoT Cloud Telemetry Ingestion** | Ingestion endpoints, device authentication, and database persistence for live ESP32 sensor streams | 🚧 Planned (Pending) |
 | **Live IoT Dashboard Cards** | Real-time sensor gauge widgets, live time-series charts, and threshold alerts on the web dashboard | 🚧 Planned (Pending) |
@@ -304,6 +306,25 @@ The web dashboard is organized into specialized environmental monitoring worksta
    - **Weather & Water Forecast**: Current conditions, 7-day forecast cards, SVG rainfall bar chart, and qualitative water-level trend panel.
    - **Spectral Analysis Workstation**: On-demand computation of NDTI, NDCI, FAI, and spectral anomalies with AOI masking.
    - **AI Assistant Panel**: Pre-configured query buttons and custom inquiry bar with scientific guardrails.
+
+---
+
+## NeerRakshak — DWLR Groundwater Anomaly Detection
+
+The [`neer_rakshak/`](neer_rakshak/README.md) module extends JalNetra 2.0 with **DWLR groundwater level monitoring, anomaly classification, and real-time alert simulation** (CGWB/India-WRIS Nagpur dataset).
+
+- **Dual-Model Detection**: Combines a one-step **XGBoost** expected-reading regressor with an unsupervised **Isolation Forest** over causal lag, rolling, trend, and time features.
+- **Temporal Decision Engine**: Separates **sensor faults** (spikes, drops, bursts, drift, flatlines) from **genuine groundwater change** (depletion / high water), evaluating crisis alerts only on trusted readings.
+- **Streamlit Control Room**: Interactive dashboard (`neer_rakshak/app.py`) with live stream replay, fault-injection scenarios, model performance charts, and alert history export.
+
+### Quick Start (`neer_rakshak/`)
+
+```bash
+cd neer_rakshak
+pip install -r requirements.txt
+python -m pytest -q tests
+streamlit run app.py
+```
 
 ---
 
@@ -630,6 +651,14 @@ JalNetra2.0/
 │   ├── package.json                     # Frontend dependencies & scripts
 │   ├── tsconfig.json                    # TypeScript compiler configuration
 │   └── vite.config.ts                   # Vite bundler configuration
+├── neer_rakshak/                        # DWLR Groundwater Anomaly Detection & Alert Simulation
+│   ├── jalnetra/                        # Core ML pipeline (XGBoost, Isolation Forest, classifier, simulator)
+│   ├── artifacts/                       # Pre-trained models, metrics, and evaluation charts
+│   ├── data/                            # CGWB/India-WRIS Nagpur DWLR telemetry dataset
+│   ├── scripts/                         # Training and evaluation runner scripts
+│   ├── tests/                           # Scenario & feature-parity tests
+│   ├── app.py                           # Streamlit real-time monitoring control room
+│   └── README.md                        # Module-specific documentation & methodology
 ├── data/                                # Local storage for database, cache, imagery
 ├── docs/                                # Technical phase specifications & audits
 ├── scripts/                             # Maintenance scripts (audit, reset)
