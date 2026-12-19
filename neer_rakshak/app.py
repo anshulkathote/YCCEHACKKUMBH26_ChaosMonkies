@@ -8,6 +8,7 @@ import plotly.express as px
 import streamlit as st
 
 from jalnetra import config as C
+from jalnetra.advisory import answer_situation_question, assess_situation
 from jalnetra.alerts import AlertManager
 from jalnetra.classifier import Models
 from jalnetra.config import EngineConfig
@@ -248,6 +249,45 @@ def load_json(name):
     p = C.ARTIFACT_DIR / name
     return json.load(open(p)) if p.exists() else None
 
+
+def render_advisory_and_qa(ctx, key_prefix):
+    st.markdown("#### Situational Advisory & Farmer Guidance")
+    status = ctx.get("status", "stable")
+    if status == "critical_low":
+        st.error(ctx["headline"])
+    elif status in ("falling", "high_water"):
+        st.warning(ctx["headline"])
+    else:
+        st.info(ctx["headline"])
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("**Preventive & Conservation Measures**")
+        for item in ctx.get("preventive", []):
+            st.markdown(f"- {item}")
+    with c2:
+        st.markdown("**Farmer Crop & Care Guidance**")
+        st.markdown(f"- {ctx.get('farmer_avoid', '')}")
+        for item in ctx.get("farmer_care", []):
+            st.markdown(f"- {item}")
+
+    st.markdown("#### Situation Q&A Assistant")
+    st.caption("Ask questions about current DWLR levels, alerts, conservation, or farmer crop guidance.")
+    hist_key = f"qa_history_{key_prefix}"
+    ss.setdefault(hist_key, [])
+    with st.form(f"qa_form_{key_prefix}", clear_on_submit=True):
+        q_col, b_col = st.columns([5, 1])
+        q = q_col.text_input("Question", placeholder="e.g., What crops should farmers avoid right now?", label_visibility="collapsed")
+        asked = b_col.form_submit_button("Ask", width="stretch")
+    if asked and q.strip():
+        ans = answer_situation_question(q.strip(), ctx)
+        ss[hist_key].append((q.strip(), ans))
+        ss[hist_key] = ss[hist_key][-5:]
+    for user_q, bot_a in reversed(ss[hist_key]):
+        st.markdown(f"**You:** {user_q}")
+        st.markdown(bot_a)
+        st.divider()
+
 # ------------------------------------------------------------------ pages
 def render_live():
     sim = ss.get("sim")
@@ -279,6 +319,8 @@ def render_live():
         st.caption("No alerts recorded.")
     for a in reversed(alerts[-6:]):
         st.markdown(alert_html(a), unsafe_allow_html=True)
+    ctx = assess_situation(df, alerts, meta["thr"], meta["station"])
+    render_advisory_and_qa(ctx, "live")
 
 if page == "Home":
     hero("Monitoring Console", "Real-time DWLR groundwater telemetry, sensor fault filtering, and alert management")
@@ -291,8 +333,13 @@ if page == "Home":
     st.markdown("#### Active Stream")
     if SIM is None:
         st.caption("No active stream. Use the left sidebar to choose a station and click Start, then switch to Live Monitoring.")
+        stn = ss.get("station") or clean["station"].iloc[0]
+        hist_df = clean[(clean["station"] == stn) & clean["valid"]].tail(24)
+        ctx = assess_situation(hist_df, [], C.GLOBAL_THRESHOLDS, stn)
     else:
         st.write(f"Station **{ss.sim_meta['station']}** · Status: **{SIM.status()}** · {len(SIM.rows):,} readings processed · {len(SIM.alerts.items)} alerts")
+        ctx = assess_situation(SIM.frame(), SIM.alerts.items, ss.sim_meta["thr"], ss.sim_meta["station"])
+    render_advisory_and_qa(ctx, "home")
 
 elif page == "Live Monitoring":
     hero("Live Monitoring", "Sequential 6-hourly telemetry stream with real-time fault filtering")
